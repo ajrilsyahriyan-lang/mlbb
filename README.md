@@ -103,6 +103,7 @@ footer{padding:28px 0 48px;color:var(--mu);font-size:14px;border-top:1px solid v
 .card .av{width:100%;height:112px;font-size:44px}
 .hh .av{width:84px;height:84px;font-size:40px;border-radius:20px;flex:none}
 .rec .rg{display:none}
+.av img{object-position:50% 18%}
 </style>
 </head>
 <body>
@@ -134,7 +135,7 @@ footer{padding:28px 0 48px;color:var(--mu);font-size:14px;border-top:1px solid v
 </div>
 </section>
 </main>
-<footer><div class="wrap">Data counter dan build adalah panduan umum (daftar 133 hero per akhir November 2026). Foto hero dibaca dari folder images/ di samping file ini (contoh: images/lancelot.png), atau pakai tombol “Impor foto hero” untuk memilih banyak file sekaligus; nama file harus sama dengan nama hero. Meta berubah tiap patch, jadi cek ulang item dan hero terbaru di dalam game.</div></footer>
+<footer><div class="wrap">Data counter dan build adalah panduan umum (daftar 133 hero per akhir November 2026). Foto hero dimuat dari metammo.com (art © Moonton) saat halaman dibuka dari komputer atau GitHub Pages (cadangan: folder images/ di repo); di pratinjau claude.ai foto diblokir, jadi pakai tombol “Impor foto hero” untuk memilih banyak file sekaligus; nama file harus sama dengan nama hero. Meta berubah tiap patch, jadi cek ulang item dan hero terbaru di dalam game.</div></footer>
 <div id="m" role="dialog" aria-modal="true"><div class="box" id="bx"></div></div>
 <script>
 const R={Tank:"#38bdf8",Fighter:"#fb923c",Assassin:"#fb7185",Mage:"#a78bfa",Marksman:"#facc15",Support:"#34d399"};
@@ -293,12 +294,14 @@ const D=H.map(a=>({n:a[0],r:a[1],l:a[2],d:a[3],c:a[4],b:B[a[5]],s:a[6],t:a[7]}))
 const $=s=>document.querySelector(s);
 const by=n=>D.find(h=>h.n===n);
 const strong=n=>D.filter(h=>h.c.includes(n)).map(h=>h.n);
-const IMG="images/";
+const IMG="https://metammo.com/images/mlbb/heroes/",EXT=".webp";
+const hs=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const iu=n=>IMG+hs(n)+EXT;
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]/g,"");
 const PH={},GL={Tank:"🛡",Fighter:"⚔",Assassin:"🗡",Mage:"✦",Marksman:"🏹",Support:"✚"};
 const hue=n=>[...n].reduce((a,c)=>a*31+c.charCodeAt(0),7)%360;
-const av=h=>'<span class="av" style="--c:'+R[h.r]+';--c2:hsl('+hue(h.n)+',65%,42%)"><img src="'+(PH[slug(h.n)]||IMG+slug(h.n)+'.png')+'" alt="" loading="lazy">'+h.n[0]+'<b class="rg">'+GL[h.r]+'</b></span>';
-document.addEventListener("error",e=>{if(e.target.tagName==="IMG")e.target.remove()},true);
+const av=h=>'<span class="av" style="--c:'+R[h.r]+';--c2:hsl('+hue(h.n)+',65%,42%)"><img src="'+(PH[slug(h.n)]||iu(h.n))+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-s="'+hs(h.n)+'">'+h.n[0]+'<b class="rg">'+GL[h.r]+'</b></span>';
+document.addEventListener("error",e=>{const t=e.target;if(t.tagName!=="IMG")return;if(!t.dataset.f&&t.dataset.s){t.dataset.f=1;t.src="images/"+t.dataset.s+EXT}else t.remove()},true);
 const chip=n=>'<button class="chip go" data-o="'+n+'">'+n+'</button>';
 let role="Semua",q="",favOnly=false,fav=new Set(),en=new Set();
 try{fav=new Set(JSON.parse(localStorage.getItem("fav")||"[]"))}catch(e){}
